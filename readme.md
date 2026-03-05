@@ -33,13 +33,13 @@ poetry add dbug-py
 import dbug
 
 # Send anything
-dbug.go({"message": "Hello world", "data": [1, 2, 3]})
+dbug.send({"message": "Hello world", "data": [1, 2, 3]})
 
 # Send multiple payloads at once — each appears separately
-dbug.go(current_user, request_headers, {"status": 200})
+dbug.send(current_user, request_headers, {"status": 200})
 
 # Send primitives, objects, functions, all of it
-dbug.go("just a string", 42, some_object)
+dbug.send("just a string", 42, some_object)
 ```
 
 ### Custom endpoint
@@ -75,12 +75,12 @@ dbug-py safely handles types that would otherwise choke a plain `json.dumps()`:
 
 ## API
 
-### `dbug.go(*payloads)`
+### `dbug.send(*payloads)`
 
 Sends each payload individually to the dbug desktop app. Non-blocking with a 500 ms timeout per request.
 
 ```python
-dbug.go(payload1, payload2, ...)
+dbug.send(payload1, payload2, ...)
 ```
 
 ### `dbug.set_endpoint(url)`

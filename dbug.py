@@ -15,8 +15,8 @@ def set_endpoint(url: str):
     _endpoint = url
 
 
-def go(*payloads: Any):
-    """Serializes and sends each payload individually to the Dbug app."""
+def send(*payloads: Any):
+    """Serializes and sends each payload individually to the dbug desktop app."""
     session = requests.Session()
 
     for payload in payloads:
@@ -167,6 +167,6 @@ def _sanitize(data: Any, seen: Set[int]) -> Any:
     return str(data)
 
 
-def go_testable(payload: Any) -> str:
+def send_testable(payload: Any) -> str:
     """Helper for testing serialization logic."""
     return _stringify(payload)
